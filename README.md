@@ -44,3 +44,15 @@ circuito           estado, quién lo cambió y distancia actual
 acciones/{id}      historial de acciones
 estadisticas       contadores
 ```
+
+## Cómo ejecutarlo
+
+Las claves no están en el repositorio, así que hay que usar un proyecto de Firebase propio:
+
+1. Crear un proyecto en Firebase y una Realtime Database.
+2. En Reglas, pegar el contenido de `firebase/database.rules.json` y publicar.
+3. En Authentication, activar el acceso Anónimo.
+4. Agregar una app Android con el paquete `com.proyecto.circuitoiot`, descargar `google-services.json` y ponerlo en la carpeta `app/`.
+5. Abrir el proyecto en Android Studio y ejecutar.
+
+Para el ESP32: copiar `secrets.example.h` como `secrets.h` y completar el Wi-Fi, la URL de la base de datos y el secreto (Configuración del proyecto → Cuentas de servicio → Secretos de la base de datos).
