@@ -1,0 +1,9 @@
+<resources>
+    <color name="azul_titulo">#0A1F8F</color>
+    <color name="negro">#000000</color>
+    <color name="rojo">#A80000</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="gris_boton">#E4E4E4</color>
+    <color name="gris_borde">#555555</color>
+    <color name="verde">#1B8A2E</color>
+</resources>

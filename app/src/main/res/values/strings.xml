@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Circuito IoT</string>
+    <string-array name="cargos">
+        <item>Cargo</item>
+        <item>Operador</item>
+        <item>Técnico</item>
+        <item>Supervisor</item>
+        <item>Administrador</item>
+    </string-array>
+</resources>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+
+        <TextView style="@style/TituloPantalla" android:text="Crear Cuenta" android:layout_marginBottom="8dp" />
+
+        <EditText android:id="@+id/etRut" style="@style/Campo" android:hint="Rut (ej: 11111111-1)" android:inputType="text" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <EditText android:id="@+id/etNombre" style="@style/Campo" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_marginEnd="6dp"
+                android:hint="Nombre" android:inputType="textPersonName|textCapWords" />
+            <EditText android:id="@+id/etApellido" style="@style/Campo" android:layout_width="0dp"
+                android:layout_weight="1" android:layout_marginStart="6dp"
+                android:hint="Apellido" android:inputType="textPersonName|textCapWords" />
+        </LinearLayout>
+
+        <EditText android:id="@+id/etCorreo" style="@style/Campo" android:hint="Correo Electrónico"
+            android:inputType="textEmailAddress" />
+
+        <Spinner android:id="@+id/spCargo" style="@style/Campo" android:entries="@array/cargos" />
+
+        <EditText android:id="@+id/etPass" style="@style/Campo" android:hint="Contraseña"
+            android:inputType="textPassword" />
+
+        <EditText android:id="@+id/etPass2" style="@style/Campo" android:hint="Repetir Contraseña"
+            android:inputType="textPassword" />
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="12dp" android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistrar"
+                style="@style/BotonNegro" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_marginEnd="6dp" android:text="Registrar" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnVolver"
+                style="@style/BotonRojo" android:layout_width="0dp" android:layout_weight="1"
+                android:layout_marginStart="6dp" android:text="Volver" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

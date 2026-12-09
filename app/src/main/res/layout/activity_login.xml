@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+
+        <TextView style="@style/TituloPantalla" android:text="Login" android:layout_marginTop="24dp" />
+
+        <EditText android:id="@+id/etRut" style="@style/Campo"
+            android:hint="Rut (ej: 11111111-1)" android:inputType="text" android:autofillHints="username" />
+
+        <EditText android:id="@+id/etPass" style="@style/Campo"
+            android:hint="Contraseña" android:inputType="textPassword" android:autofillHints="password" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLogin"
+            style="@style/BotonNegro" android:layout_width="200dp" android:layout_marginTop="24dp"
+            android:text="Iniciar Sesión" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCrear"
+            style="@style/BotonNegro" android:layout_width="200dp"
+            android:text="Crear Cuenta" />
+
+        <ProgressBar android:id="@+id/progreso" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:layout_marginTop="16dp" android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

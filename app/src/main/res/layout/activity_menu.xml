@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+        <TextView android:id="@+id/tvNombre" style="@style/TituloUsuario" android:text="Nombre Usuario" />
+        <TextView style="@style/TituloPantalla" android:text="Menú" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCircuito"
+            style="@style/BotonNegro" android:text="Manipular Circuito" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnAcciones"
+            style="@style/BotonNegro" android:text="Ver Acciones Realizadas" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnEstadisticas"
+            style="@style/BotonNegro" android:text="Ver Estadísticas" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnPerfil"
+            style="@style/BotonNegro" android:text="Ver Perfil" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnCerrar"
+            style="@style/BotonRojo" android:text="Cerrar Sesión" />
+    </LinearLayout>
+</ScrollView>

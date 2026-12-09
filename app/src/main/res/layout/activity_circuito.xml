@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+        <TextView android:id="@+id/tvNombre" style="@style/TituloUsuario" android:text="Nombre Usuario" />
+        <TextView style="@style/TituloPantalla" android:text="Manipular Circuito" android:layout_marginBottom="4dp" />
+
+        <TextView android:id="@+id/tvEstado" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Estado: --"
+            android:textSize="16sp" android:textStyle="bold" />
+        <TextView android:id="@+id/tvDistancia" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="Sensor: --"
+            android:textSize="15sp" android:layout_marginTop="4dp" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnActivar"
+            style="@style/BotonCircular" android:text="Activar" />
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnDesactivar"
+            style="@style/BotonCircular" android:text="Desactivar" />
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVolver"
+            style="@style/BotonRojo" android:layout_marginTop="28dp" android:text="Volver" />
+    </LinearLayout>
+</ScrollView>

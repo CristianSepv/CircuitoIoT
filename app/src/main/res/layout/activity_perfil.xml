@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+        <TextView android:id="@+id/tvNombre" style="@style/TituloUsuario" android:text="Nombre Usuario" />
+        <TextView style="@style/TituloPantalla" android:text="Ver Perfil" />
+
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Rut" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvRut" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Nombre" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvNombreP" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Apellido" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvApellido" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Correo" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvCorreo" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Cargo" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvCargo" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Contraseña" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvPass" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVolver"
+            style="@style/BotonRojo" android:layout_marginTop="28dp" android:text="Volver" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout style="@style/Pantalla">
+        <TextView android:id="@+id/tvNombre" style="@style/TituloUsuario" android:text="Nombre Usuario" />
+        <TextView style="@style/TituloPantalla" android:text="Estadísticas" />
+
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Activaciones" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvActivaciones" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Desactivaciones" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvDesactivaciones" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Obstáculos Detectados" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvObstaculos" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+        <LinearLayout style="@style/Fila">
+            <TextView style="@style/Etiqueta" android:text="Distancia Total" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text=":" android:layout_marginEnd="12dp" />
+            <TextView android:id="@+id/tvDistanciaTotal" style="@style/Valor" android:text="--" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnVolver"
+            style="@style/BotonRojo" android:layout_marginTop="28dp" android:text="Volver" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,38 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+
+    "usuarios": {
+      "$rut": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['rut','nombre','apellido','correo','cargo','passHash','salt']) && newData.child('rut').val() === $rut"
+      }
+    },
+
+    "circuito": {
+      ".read": "auth != null",
+      "estado": { ".write": "auth != null", ".validate": "newData.isBoolean()" },
+      "actualizadoPor": { ".write": "auth != null", ".validate": "newData.isString()" },
+      "distancia": { ".write": false }
+    },
+
+    "acciones": {
+      ".read": "auth != null",
+      ".indexOn": ["timestamp"],
+      "$id": {
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['fecha','hora','usuario','accion','timestamp'])"
+      }
+    },
+
+    "estadisticas": {
+      ".read": "auth != null",
+      "activaciones": { ".write": "auth != null", ".validate": "newData.isNumber()" },
+      "desactivaciones": { ".write": "auth != null", ".validate": "newData.isNumber()" },
+      "obstaculos": { ".write": false },
+      "distanciaTotal": { ".write": false }
+    }
+  }
+}
