@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.core.content.ContextCompat
 import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
+import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ServerValue
 import com.google.firebase.database.ValueEventListener
 import com.proyecto.circuitoiot.R
@@ -19,6 +20,9 @@ class CircuitoActivity : BaseActivity() {
     private lateinit var b: ActivityCircuitoBinding
     private var estadoActual = false
     private var listener: ValueEventListener? = null
+    private var conectado = false
+    private var listenerConexion: ValueEventListener? = null
+    private val refConexion get() = FirebaseDatabase.getInstance().getReference(".info/connected")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +36,21 @@ class CircuitoActivity : BaseActivity() {
         b.btnVolver.setOnClickListener { finish() }
 
         escucharCircuito()
+        escucharConexion()
+    }
+
+    // Muestra si hay conexión con Firebase
+    private fun escucharConexion() {
+        listenerConexion = object : ValueEventListener {
+            override fun onDataChange(s: DataSnapshot) {
+                conectado = s.getValue(Boolean::class.java) ?: false
+                b.tvConexion.text = if (conectado) "Conexión: en línea" else "Conexión: sin conexión (se sincroniza al volver)"
+                b.tvConexion.setTextColor(ContextCompat.getColor(this@CircuitoActivity,
+                    if (conectado) R.color.verde else R.color.rojo))
+            }
+            override fun onCancelled(e: DatabaseError) {}
+        }
+        refConexion.addValueEventListener(listenerConexion!!)
     }
 
     // Escucha el estado en tiempo real
@@ -80,6 +99,13 @@ class CircuitoActivity : BaseActivity() {
                     to ServerValue.increment(1)
         )
 
+        // Sin conexión el cambio queda guardado en el teléfono y se envía al reconectar
+        if (!conectado) {
+            Fb.db.updateChildren(cambios)
+            toast("Sin conexión: la acción se enviará al reconectar")
+            return
+        }
+
         b.btnActivar.isEnabled = false
         b.btnDesactivar.isEnabled = false
         Fb.db.updateChildren(cambios)
@@ -93,6 +119,7 @@ class CircuitoActivity : BaseActivity() {
 
     override fun onDestroy() {
         listener?.let { Fb.circuito.removeEventListener(it) }
+        listenerConexion?.let { refConexion.removeEventListener(it) }
         super.onDestroy()
     }
 }
