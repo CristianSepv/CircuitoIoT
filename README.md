@@ -11,7 +11,7 @@ App Android en Kotlin que controla un circuito con un ESP32 y un sensor ultrasó
 - Ver estadísticas: activaciones, desactivaciones, obstáculos y distancia total
 - Ver el perfil del usuario
 
-Si se usa en dos celulares al mismo tiempo, los cambios se ven en los dos al instante.
+Si se usa en dos celulares al mismo tiempo, los cambios se ven en los dos al instante. Sin internet, la app guarda las acciones y las envía al reconectar.
 
 ## ESP32
 
@@ -19,6 +19,8 @@ Está en la carpeta `arduino`. Lee el estado del circuito desde Firebase y, cuan
 
 - 40 cm o menos: registra "Obstáculo Detectado"
 - 10 cm o menos: registra "Cerca de Impactar" y suena el buzzer
+
+Si pierde el Wi-Fi, reintenta cada 5 segundos y guarda hasta 20 eventos para subirlos después. Por el Monitor Serie (115200) acepta los comandos ACTIVAR, DESACTIVAR y ESTADO.
 
 Usa la librería ArduinoJson. Hay que copiar `secrets.example.h` como `secrets.h` y poner los datos del Wi-Fi y de Firebase.
 
